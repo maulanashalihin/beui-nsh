@@ -32,7 +32,7 @@ export function Popover(props: PopoverProps) {
       popupEndingClass="opacity-0"
       class={props.className}
     >
-      <View class="gap-2">{props.children}</View>
+      <View class="gap-2 text-foreground">{props.children}</View>
     </BasePopover>
   );
 }

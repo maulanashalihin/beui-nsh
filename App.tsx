@@ -4,6 +4,7 @@ import { catalog, catalogEntry, portedCount, totalCount, type CatalogCategory, t
 import { nav, type Route } from "./lib/nav";
 import { DEMOS } from "./previews/index";
 import { Button } from "./components/motion/button";
+import { ThemeToggle } from "./components/motion/theme-toggle";
 import { Marquee } from "./components/motion/marquee";
 
 const REPO_URL = "https://github.com/maulanashalihin/beui-nsh";
@@ -27,6 +28,7 @@ function Header(props: { title: string }) {
       </If>
       <Text class="text-base font-medium text-foreground">{props.title}</Text>
       <View class="flex-1" />
+      <ThemeToggle className="size-9 border-border bg-card" />
       <View
         role="button"
         accessibilityLabel="GitHub repository"

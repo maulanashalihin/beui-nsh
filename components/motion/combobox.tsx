@@ -26,7 +26,7 @@ export interface ComboboxProps {
 const PANEL =
   "rounded-2xl border border-border bg-background p-2 shadow-[0_8px_24px_-8px_rgb(0_0_0/0.16)]";
 const ROW =
-  "group h-9 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 hover:bg-muted focus:bg-muted selected:bg-primary selected:text-primary-foreground disabled:opacity-40";
+  "group h-9 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 text-foreground hover:bg-muted focus:bg-muted selected:bg-primary selected:text-primary-foreground disabled:opacity-40";
 
 /**
  * be-ui's Combobox on NSH's base Combobox: pill input that filters as you

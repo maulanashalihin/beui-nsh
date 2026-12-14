@@ -25,8 +25,8 @@ export interface DropdownMenuProps {
 }
 
 const ITEM_CLASS =
-  "h-9 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 hover:bg-muted focus:bg-muted active:bg-muted disabled:opacity-40";
-const INDICATOR_CLASS = "w-4 opacity-0 transition-opacity checked:opacity-100";
+  "h-9 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 text-foreground hover:bg-muted focus:bg-muted active:bg-muted disabled:opacity-40";
+const INDICATOR_CLASS = "w-4 shrink-0 opacity-0 transition-opacity checked:opacity-100";
 
 /**
  * be-ui's DropdownMenu on NSH's base Menu: brand floating panel
@@ -37,7 +37,7 @@ const INDICATOR_CLASS = "w-4 opacity-0 transition-opacity checked:opacity-100";
 export function DropdownMenu(props: DropdownMenuProps) {
   return (
     <Menu
-      popupClass="min-w-52 rounded-2xl border border-border bg-background p-2 shadow-[0_8px_24px_-8px_rgb(0_0_0/0.16)] transition-opacity duration-100"
+      popupClass="min-w-52 rounded-2xl border border-border bg-background p-2 text-foreground shadow-[0_8px_24px_-8px_rgb(0_0_0/0.16)] transition-opacity duration-100"
       popupStartingClass="opacity-0"
       popupEndingClass="opacity-0"
       backdropClass="bg-black/20"
@@ -62,7 +62,7 @@ export function DropdownMenu(props: DropdownMenuProps) {
               disabled={entry.disabled}
               destructive={entry.destructive}
               checked={entry.checked}
-              indicatorClass={entry.checked !== undefined ? INDICATOR_CLASS : undefined}
+              indicatorClass={INDICATOR_CLASS}
               indicator={<Text class="text-xs text-foreground">{"✓"}</Text>}
               onSelect={() => props.onSelect?.(entry.id)}
               accessibilityLabel={entry.label}

@@ -28,7 +28,7 @@ export function ContextMenu(props: ContextMenuProps) {
   return (
     <BaseContextMenu
       trigger={props.trigger}
-      popupClass="min-w-48 rounded-2xl border border-border bg-background p-2 shadow-[0_8px_24px_-8px_rgb(0_0_0/0.16)]"
+      popupClass="min-w-48 rounded-2xl border border-border bg-background p-2 text-foreground shadow-[0_8px_24px_-8px_rgb(0_0_0/0.16)]"
       backdropClass="bg-black/20"
       items={props.items.map((item) => ({
         id: item.id,
@@ -48,12 +48,12 @@ export function ContextMenu(props: ContextMenuProps) {
               disabled={entry.disabled}
               destructive={entry.destructive}
               checked={entry.checked}
-              indicatorClass={entry.checked !== undefined ? "w-4 opacity-0 transition-opacity checked:opacity-100" : undefined}
+              indicatorClass="w-4 shrink-0 opacity-0 transition-opacity checked:opacity-100"
               indicator={<Text class="text-xs text-foreground">{"✓"}</Text>}
               onSelect={() => props.onSelect?.(entry.id)}
               accessibilityLabel={entry.label}
               class={cn(
-                "h-9 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 hover:bg-muted focus:bg-muted active:bg-muted disabled:opacity-40",
+                "h-9 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 text-foreground hover:bg-muted focus:bg-muted active:bg-muted disabled:opacity-40",
                 entry.destructive ? "data-destructive:text-destructive data-destructive:hover:bg-destructive/10" : undefined,
               )}
             >

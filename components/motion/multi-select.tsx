@@ -40,7 +40,7 @@ export function MultiSelect(props: MultiSelectProps) {
         onChange={({ value }) => props.onChange?.(value)}
         popupClass="rounded-2xl border border-border bg-background p-2 shadow-[0_8px_24px_-8px_rgb(0_0_0/0.16)]"
         listClass="gap-0.5"
-        itemClass="h-9 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 hover:bg-muted focus:bg-muted selected:bg-muted disabled:opacity-40"
+        itemClass="h-9 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 text-foreground hover:bg-muted focus:bg-muted selected:bg-muted disabled:opacity-40"
         inputClass="h-10 rounded-full border border-border bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
         renderItem={(entry) => (
           <View class="flex-row items-center gap-2">

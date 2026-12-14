@@ -9,8 +9,8 @@ export function Demo() {
         label="File"
         onSelect={(id) => last.set(id)}
         items={[
-          { id: "new", label: "New", shortcut: "⌘N" },
-          { id: "open", label: "Open…", shortcut: "⌘O" },
+          { id: "new", label: "New", shortcut: "Cmd+N" },
+          { id: "open", label: "Open…", shortcut: "Cmd+O" },
           { id: "sep-1", label: "", separator: true },
           { id: "sidebar", label: "Show sidebar", checked: true },
           { id: "sep-2", label: "", separator: true },

@@ -52,7 +52,7 @@ export function Select(props: SelectProps) {
       onChange={({ value }) => props.onChange?.(value)}
       popupClass="rounded-2xl border border-border bg-background p-2 shadow-[0_8px_24px_-8px_rgb(0_0_0/0.16)]"
       listClass="gap-0.5"
-      itemClass="h-8 flex-row items-center rounded-lg px-3 selected:bg-primary selected:text-primary-foreground focus:bg-muted disabled:opacity-40"
+      itemClass="h-8 flex-row items-center rounded-lg px-3 text-foreground selected:bg-primary selected:text-primary-foreground focus:bg-muted disabled:opacity-40"
       trigger={
         <View
           class={cn(
