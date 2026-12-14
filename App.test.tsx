@@ -112,6 +112,16 @@ test("theme toggle flips appearance in a single press", async () => {
   expect(themeName()).toBe(before);
 });
 
+test("date range picker opens and picks a range", async () => {
+  const app = await open("./App.tsx");
+  await app.press("Components");
+  await app.press("Date Range Picker");
+  await app.press("Date range");
+  await app.press("2026-12-20");
+  await app.press("2026-12-25");
+  expect(app.texts()).toContain("2026-12-20 → 2026-12-25");
+});
+
 test("a synthesized sound loads and plays through native Sound", async () => {
   const app = await open("./App.tsx");
   await app.press("Sounds");

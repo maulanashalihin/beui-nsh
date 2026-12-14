@@ -1,0 +1,2 @@
+[      69ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8790/favicon.ico:0
+[     243ms] [WARNING] [nsh] web: Tokens(Tokens is not supported on this platform and is ignored @ http://127.0.0.1:8790/nsh.js:1400
