@@ -4,7 +4,7 @@ import { catalog, catalogEntry, portedCount, totalCount, type CatalogCategory, t
 import { nav, type Route } from "./lib/nav";
 import { DEMOS } from "./previews/index";
 import { Button } from "./components/motion/button";
-import { ThemeToggle } from "./components/motion/theme-toggle";
+import { ThemeSurface, ThemeToggle } from "./components/motion/theme-toggle";
 import { Marquee } from "./components/motion/marquee";
 
 const REPO_URL = "https://github.com/maulanashalihin/beui-nsh";
@@ -382,6 +382,7 @@ function ComponentPage(props: { slug: string }) {
 
 function App() {
   return (
+    <ThemeSurface variant="circle">
     <NavStack state={nav} style={{ flex: 1 }}>
       {(route: Route) => {
         switch (route.name) {
@@ -394,6 +395,7 @@ function App() {
         }
       }}
     </NavStack>
+    </ThemeSurface>
   );
 }
 
