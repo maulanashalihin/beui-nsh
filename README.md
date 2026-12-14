@@ -152,7 +152,7 @@ Install the skill so your agent picks the right component file and wires
 the theme/signals correctly:
 
 ```bash
-npx skills add <this-repo> --skill nsh-beui
+npx skills add maulanashalihin/nsh-beui --skill nsh-beui
 ```
 
 (`skills/nsh-beui/SKILL.md` — workflow, picker table, and pitfalls.)

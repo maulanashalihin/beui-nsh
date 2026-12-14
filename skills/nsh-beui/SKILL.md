@@ -9,6 +9,11 @@ be-ui's motion library rewritten for Native Shell: copy-paste TSX source,
 native on every platform. There is no runtime package — the component
 files (plus the theme in `nsh.json`) become part of the user's app.
 
+Source: https://github.com/maulanashalihin/nsh-beui — work from a clone
+of that repo (or from the `nsh-beui` folder inside it) so the `components/`,
+`previews/`, `lib/` and `nsh.json` paths below resolve. Install this
+skill with `npx skills add maulanashalihin/nsh-beui --skill nsh-beui`.
+
 ## Workflow
 
 1. **Find the component.** Search `lib/catalog.ts` by slug/name, or use
