@@ -25,7 +25,7 @@ export interface DropdownMenuProps {
 }
 
 const ITEM_CLASS =
-  "h-9 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 text-foreground hover:bg-muted focus:bg-muted active:bg-muted disabled:opacity-40";
+  "h-8 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 text-foreground hover:bg-muted focus:bg-muted active:bg-muted disabled:opacity-40";
 const INDICATOR_CLASS = "w-4 shrink-0 opacity-0 transition-opacity checked:opacity-100";
 
 /**
@@ -37,6 +37,7 @@ const INDICATOR_CLASS = "w-4 shrink-0 opacity-0 transition-opacity checked:opaci
 export function DropdownMenu(props: DropdownMenuProps) {
   return (
     <Menu
+      offset={4}
       popupClass="min-w-52 rounded-2xl border border-border bg-background p-2 text-foreground shadow-[0_8px_24px_-8px_rgb(0_0_0/0.16)] transition-opacity duration-100"
       popupStartingClass="opacity-0"
       popupEndingClass="opacity-0"
@@ -55,7 +56,7 @@ export function DropdownMenu(props: DropdownMenuProps) {
         {(item) => {
           const entry = item();
           if (entry.separator) {
-            return <MenuSeparator class="mx-2 my-1.5 h-px bg-border" />;
+            return <MenuSeparator class="mx-2 my-1 h-px bg-border" />;
           }
           return (
             <MenuItem

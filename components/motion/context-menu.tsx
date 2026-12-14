@@ -27,6 +27,7 @@ export interface ContextMenuProps {
 export function ContextMenu(props: ContextMenuProps) {
   return (
     <BaseContextMenu
+      offset={4}
       trigger={props.trigger}
       popupClass="min-w-48 rounded-2xl border border-border bg-background p-2 text-foreground shadow-[0_8px_24px_-8px_rgb(0_0_0/0.16)]"
       backdropClass="bg-black/20"
@@ -53,7 +54,7 @@ export function ContextMenu(props: ContextMenuProps) {
               onSelect={() => props.onSelect?.(entry.id)}
               accessibilityLabel={entry.label}
               class={cn(
-                "h-9 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 text-foreground hover:bg-muted focus:bg-muted active:bg-muted disabled:opacity-40",
+                "h-8 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 text-foreground hover:bg-muted focus:bg-muted active:bg-muted disabled:opacity-40",
                 entry.destructive ? "data-destructive:text-destructive data-destructive:hover:bg-destructive/10" : undefined,
               )}
             >

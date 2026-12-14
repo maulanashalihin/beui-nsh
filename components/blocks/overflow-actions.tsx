@@ -61,7 +61,7 @@ export function OverflowActions(props: OverflowActionsProps) {
                       open.set(false);
                     }}
                     class={cn(
-                      "h-9 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 hover:bg-muted active:bg-muted",
+                      "h-8 flex-row cursor-pointer items-center gap-2 rounded-lg px-3 hover:bg-muted active:bg-muted",
                       item.destructive ? "text-destructive" : "text-foreground",
                     )}
                   >
