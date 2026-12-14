@@ -90,6 +90,28 @@ test("swipe deck advances on Like", async () => {
   expect(app.texts()).toContain("Ship the port");
 });
 
+test("theme toggle flips appearance in a single press", async () => {
+  const app = await open("./App.tsx");
+  const themeName = () => {
+    const walk = (node: { name: string; children: { name: string; children: never[] }[] }): string | null => {
+      if (node.name.startsWith("Theme:")) return node.name;
+      for (const child of node.children) {
+        const found = walk(child);
+        if (found) return found;
+      }
+      return null;
+    };
+    return walk(app.accessibility() as never);
+  };
+  const before = themeName();
+  expect(before === "Theme: Light theme" || before === "Theme: Dark theme").toBe(true);
+  await app.press(before as string);
+  const after = themeName();
+  expect(after).toBe(before === "Theme: Light theme" ? "Theme: Dark theme" : "Theme: Light theme");
+  await app.press(after as string);
+  expect(themeName()).toBe(before);
+});
+
 test("a synthesized sound loads and plays through native Sound", async () => {
   const app = await open("./App.tsx");
   await app.press("Sounds");

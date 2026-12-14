@@ -1,4 +1,5 @@
 import {
+  colorScheme,
   context,
   createMotion,
   effect,
@@ -22,23 +23,20 @@ export type ThemeMode = "system" | "dark" | "light";
 export type ThemeToggleVariant = "rectangle" | "circle" | "blinds" | "fade";
 export type ThemeRevealStart = "bottom-up" | "top-down" | "left-right" | "right-left";
 
-const NEXT: Record<ThemeMode, ThemeMode> = {
-  system: "dark",
-  dark: "light",
-  light: "system",
-};
-
-const GLYPH: Record<ThemeMode, string> = {
-  system: "◐",
+const GLYPH: Record<"light" | "dark", string> = {
   light: "☀",
   dark: "☾",
 };
 
-const LABEL: Record<ThemeMode, string> = {
-  system: "System theme",
+const LABEL: Record<"light" | "dark", string> = {
   light: "Light theme",
   dark: "Dark theme",
 };
+
+/** The appearance actually on screen: the forced mode, or the system's
+ * while in "system" — so a press always flips to the opposite. */
+const resolvedOf = (mode: ThemeMode): "light" | "dark" =>
+  mode === "system" ? colorScheme() : mode;
 
 interface ThemeControl {
   mode: Accessor<ThemeMode>;
@@ -174,7 +172,7 @@ export interface ThemeToggleProps {
   className?: string;
 }
 
-function ModeGlyph(props: { mode: ThemeMode }) {
+function ModeGlyph(props: { mode: "light" | "dark" }) {
   const motion = createMotion({ enter: "popIn", spring: SPRING_SWAP, duration: 300 });
   return (
     <Text style={motion.style} class="text-base">
@@ -184,7 +182,9 @@ function ModeGlyph(props: { mode: ThemeMode }) {
 }
 
 /**
- * Cycle system → dark → light. Inside a `ThemeSurface` the change plays
+ * Flip dark ↔ light in one press (based on the resolved appearance, so
+ * the first press from "system" already changes something). Inside a
+ * `ThemeSurface` the change plays
  * the surface's reveal animation from this button; standalone it applies
  * instantly via `setTheme`. The glyph swaps with its own pop, so the
  * button reads even mid-transition.
@@ -204,7 +204,7 @@ export function ThemeToggle(props: ThemeToggleProps) {
   };
 
   const press = () => {
-    const next = NEXT[mode()];
+    const next: ThemeMode = resolvedOf(mode()) === "dark" ? "light" : "dark";
     if (!control) {
       applyStandalone(next);
       return;
@@ -236,7 +236,7 @@ export function ThemeToggle(props: ThemeToggleProps) {
   return (
     <BaseButton
       ref={ref}
-      accessibilityLabel={props.accessibilityLabel ?? `Theme: ${LABEL[mode()]}`}
+      accessibilityLabel={props.accessibilityLabel ?? `Theme: ${LABEL[resolvedOf(mode())]}`}
       disabled={props.disabled}
       onPress={press}
       class={cn(
@@ -245,14 +245,11 @@ export function ThemeToggle(props: ThemeToggleProps) {
         props.className,
       )}
     >
-      <If when={mode() === "light"}>
+      <If when={resolvedOf(mode()) === "light"}>
         <ModeGlyph mode="light" />
       </If>
-      <If when={mode() === "dark"}>
+      <If when={resolvedOf(mode()) === "dark"}>
         <ModeGlyph mode="dark" />
-      </If>
-      <If when={mode() === "system"}>
-        <ModeGlyph mode="system" />
       </If>
     </BaseButton>
   );
