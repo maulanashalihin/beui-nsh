@@ -1,5 +1,5 @@
 ---
-name: nsh-beui
+name: beui-nsh
 description: Pick and copy beUI components rewritten for Native Shell (NSH) into an NSH TSX app. Use when building native NSH UI — buttons, switches, tabs, menus, sheets, dialogs, toasts, charts, chat/agent interfaces, casino games, or synthesized interface sounds — on macOS, iOS, Android, Windows, Linux, web or TUI targets. Maps requests to exact component files in components/ instead of inventing custom widgets.
 ---
 
@@ -9,10 +9,10 @@ be-ui's motion library rewritten for Native Shell: copy-paste TSX source,
 native on every platform. There is no runtime package — the component
 files (plus the theme in `nsh.json`) become part of the user's app.
 
-Source: https://github.com/maulanashalihin/nsh-beui — work from a clone
-of that repo (or from the `nsh-beui` folder inside it) so the `components/`,
+Source: https://github.com/maulanashalihin/beui-nsh — work from a clone
+of that repo (or from the `beui-nsh` folder inside it) so the `components/`,
 `previews/`, `lib/` and `nsh.json` paths below resolve. Install this
-skill with `npx skills add maulanashalihin/nsh-beui --skill nsh-beui`.
+skill with `npx skills add maulanashalihin/beui-nsh --skill beui-nsh`.
 
 ## Workflow
 

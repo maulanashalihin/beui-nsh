@@ -1,10 +1,10 @@
-# nsh-beui — agent guide
+# beui-nsh — agent guide
 
 be-ui's motion component library rewritten for Native Shell (NSH): 205
 components in TSX, native on macOS, iOS, Android, Windows, Linux, web, TUI
 and GPUI. This repo is both the library and its catalog/demo app.
 For how downstream apps consume components, see `README.md` and
-`skills/nsh-beui/SKILL.md`. For per-family approach and known deviations,
+`skills/beui-nsh/SKILL.md`. For per-family approach and known deviations,
 see `PORTING.md`.
 
 ## Commands

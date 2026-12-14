@@ -152,10 +152,10 @@ Install the skill so your agent picks the right component file and wires
 the theme/signals correctly:
 
 ```bash
-npx skills add maulanashalihin/nsh-beui --skill nsh-beui
+npx skills add maulanashalihin/beui-nsh --skill beui-nsh
 ```
 
-(`skills/nsh-beui/SKILL.md` — workflow, picker table, and pitfalls.)
+(`skills/beui-nsh/SKILL.md` — workflow, picker table, and pitfalls.)
 
 ## Layout
 
@@ -169,7 +169,7 @@ npx skills add maulanashalihin/nsh-beui --skill nsh-beui
 | `previews/<category>/` | Live demo per slug — the usage examples to copy |
 | `components/motion|agents|charts|casino|blocks|sounds/` | The components |
 | `nsh.json` | App identity + be-ui theme tokens (`cssVars` light/dark) |
-| `skills/nsh-beui/SKILL.md` | Agent skill: picker + wiring rules |
+| `skills/beui-nsh/SKILL.md` | Agent skill: picker + wiring rules |
 
 ## Design system
 

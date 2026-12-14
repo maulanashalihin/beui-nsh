@@ -6,7 +6,7 @@ import { DEMOS } from "./previews/index";
 import { Button } from "./components/motion/button";
 import { Marquee } from "./components/motion/marquee";
 
-const REPO_URL = "https://github.com/maulanashalihin/nsh-beui";
+const REPO_URL = "https://github.com/maulanashalihin/beui-nsh";
 
 function Rise(props: { delay?: number; children?: JSX.Element }) {
   const motion = createMotion({ enter: "fadeInUp", delay: props.delay ?? 0, duration: 520 });

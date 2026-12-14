@@ -1,6 +1,6 @@
 {
-  "name": "nsh-beui",
-  "id": "dev.nshbeui.app",
+  "name": "beui-nsh",
+  "id": "dev.beuinsh.app",
   "version": "1.0.0",
   "build": 1,
   "theme": {
