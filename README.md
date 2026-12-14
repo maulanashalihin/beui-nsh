@@ -153,6 +153,8 @@ the theme/signals correctly:
 
 ```bash
 npx skills add maulanashalihin/beui-nsh --skill beui-nsh
+# publishing the catalog site to Cloudflare Pages:
+npx skills add maulanashalihin/beui-nsh --skill beui-nsh-cloudflare
 ```
 
 (`skills/beui-nsh/SKILL.md` — workflow, picker table, and pitfalls.)
