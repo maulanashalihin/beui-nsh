@@ -2,7 +2,7 @@ import { expect, open, test } from "nsh/test";
 
 test("catalog navigates to the Button demo and counts presses", async () => {
   const app = await open("./App.tsx");
-  expect(app.texts()).toContain("beUI, natively.");
+  expect(app.texts()).toContain("Interfaces that\nmove with intent.");
   await app.press("Components");
   await app.press("Button");
   expect(app.texts()).toContain("Pressed 0");
